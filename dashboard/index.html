@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maven Fuzzy Factory — E-Commerce Analytics Dashboard</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --ink:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --accent2:#f59e0b; --good:#34d399; --bad:#f87171; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:28px 32px 8px; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  header p { color:var(--muted); margin:0; max-width:860px; line-height:1.5; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; padding:20px 32px 32px; }
+  .card { background:var(--card); border-radius:14px; padding:20px; }
+  .card h2 { margin:0 0 4px; font-size:17px; }
+  .card .sub { color:var(--muted); font-size:13px; margin:0 0 14px; line-height:1.45; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; padding:16px 32px 0; }
+  .kpi { background:var(--card); border-radius:14px; padding:16px; }
+  .kpi .v { font-size:24px; font-weight:700; color:var(--accent); }
+  .kpi .l { color:var(--muted); font-size:12.5px; margin-top:2px; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin:7px 0; font-size:13px; }
+  .bar-row .name { width:150px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bar-track { flex:1; background:#0b1220; border-radius:6px; height:16px; position:relative; }
+  .bar-fill { height:100%; border-radius:6px; background:var(--accent); }
+  .bar-row .val { width:86px; text-align:right; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:7px 6px; text-align:right; border-bottom:1px solid #334155; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:600; }
+  .note { color:var(--muted); font-size:12.5px; line-height:1.5; margin-top:10px; }
+  svg text { fill:var(--muted); font-size:10px; }
+  footer { padding:0 32px 28px; color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Maven Fuzzy Factory — E-Commerce Funnel &amp; Channel Analytics</h1>
+  <p>472,871 sessions · 32,313 orders · Mar 2012 – Mar 2015. Source: Maven Analytics Data Playground (Public Domain). Analysis by Kevin Ahmad Revaldi — every figure reproducible from the SQL in <code>../sql/</code>.</p>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><div class="v">6.83%</div><div class="l">Session-to-order conversion</div></div>
+  <div class="kpi"><div class="v">$1.94M</div><div class="l">Total revenue (orders)</div></div>
+  <div class="kpi"><div class="v">+49.9%</div><div class="l">/lander-1 conversion lift (p&lt;0.001)</div></div>
+  <div class="kpi"><div class="v">1.9%</div><div class="l">Customers who ever repeat-buy</div></div>
+  <div class="kpi"><div class="v">2.1×</div><div class="l">Repeat vs one-time customer value</div></div>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <h2>Conversion funnel</h2>
+    <p class="sub">Biggest leak: Sessions → Products (211,640 sessions never see a product). Second: 37.9% abandon at billing.</p>
+    <div id="funnel"></div>
+  </div>
+
+  <div class="card">
+    <h2>Landing page A/B test (gsearch nonbrand)</h2>
+    <p class="sub">/lander-1 beats /home decisively: 4.39% vs 2.93% conversion, z = 7.33. Roll out to 100%.</p>
+    <div id="ab"></div>
+    <p class="note">≈558 incremental orders on the test's 38,106 lander sessions alone.</p>
+  </div>
+
+  <div class="card">
+    <h2>Monthly revenue trend</h2>
+    <p class="sub">Growth is acquisition-led: $2,999 in Mar 2012 to a $50k+ monthly run-rate by 2014–2015.</p>
+    <div id="trend"></div>
+  </div>
+
+  <div class="card">
+    <h2>Channel performance</h2>
+    <p class="sub">Desktop search pays; mobile converts at ~⅓ of desktop; socialbook pilot is the worst paid channel ($0.57/session).</p>
+    <table id="channels"><thead><tr><th>Channel</th><th>Conv. %</th><th>Revenue</th><th>$/session</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>Product economics</h2>
+    <p class="sub">Mr. Fuzzy carries revenue but refunds 5.11%; Sugar Panda refunds most (6.04%); Mini Bear is the cross-sell star (1.28% refunds).</p>
+    <table id="products"><thead><tr><th>Product</th><th>Revenue</th><th>Margin %</th><th>Refund %</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>Recommendations</h2>
+    <p class="sub">What the data says to do next:</p>
+    <table>
+      <tr><td>1. Fix top-of-funnel navigation to product pages</td></tr>
+      <tr><td>2. Roll out /lander-1; move socialbook pilot budget to gsearch desktop + brand</td></tr>
+      <tr><td>3. Audit mobile product/cart/checkout UX before buying more mobile traffic</td></tr>
+      <tr><td>4. Investigate Sugar Panda &amp; Mr. Fuzzy refund drivers</td></tr>
+      <tr><td>5. Launch a repeat-purchase programme for the 98.1% one-time buyers</td></tr>
+    </table>
+  </div>
+</div>
+
+<footer>Built with SQL (SQLite) from Maven Fuzzy Factory CSVs · Result sets in <code>../results/</code> · Queries in <code>../sql/</code></footer>
+
+<script>
+const D = {"monthly": [{"m": "2012-03", "rev": 2999.4, "orders": 60}, {"m": "2012-04", "rev": 4949.01, "orders": 99}, {"m": "2012-05", "rev": 5398.92, "orders": 108}, {"m": "2012-06", "rev": 6998.6, "orders": 140}, {"m": "2012-07", "rev": 8448.31, "orders": 169}, {"m": "2012-08", "rev": 11397.72, "orders": 228}, {"m": "2012-09", "rev": 14347.13, "orders": 287}, {"m": "2012-10", "rev": 18546.29, "orders": 371}, {"m": "2012-11", "rev": 30893.82, "orders": 618}, {"m": "2012-12", "rev": 25294.94, "orders": 506}, {"m": "2013-01", "rev": 19966.1, "orders": 390}, {"m": "2013-02", "rev": 26515.02, "orders": 498}, {"m": "2013-03", "rev": 19896.15, "orders": 385}, {"m": "2013-04", "rev": 28584.47, "orders": 553}, {"m": "2013-05", "rev": 29364.29, "orders": 571}, {"m": "2013-06", "rev": 30544.07, "orders": 593}, {"m": "2013-07", "rev": 31143.96, "orders": 604}, {"m": "2013-08", "rev": 31373.92, "orders": 608}, {"m": "2013-09", "rev": 32723.65, "orders": 629}, {"m": "2013-10", "rev": 38242.62, "orders": 708}, {"m": "2013-11", "rev": 46631.02, "orders": 861}, {"m": "2013-12", "rev": 58262.6, "orders": 1047}, {"m": "2014-01", "rev": 56568.89, "orders": 982}, {"m": "2014-02", "rev": 66012.52, "orders": 1021}, {"m": "2014-03", "rev": 68189.73, "orders": 1066}, {"m": "2014-04", "rev": 78725.43, "orders": 1241}, {"m": "2014-05", "rev": 88935.27, "orders": 1368}, {"m": "2014-06", "rev": 80051.25, "orders": 1239}, {"m": "2014-07", "rev": 83288.55, "orders": 1286}, {"m": "2014-08", "rev": 84716.08, "orders": 1325}, {"m": "2014-09", "rev": 92232.49, "orders": 1424}, {"m": "2014-10", "rev": 103905.98, "orders": 1609}, {"m": "2014-11", "rev": 128162.98, "orders": 1985}, {"m": "2014-12", "rev": 144823.02, "orders": 2314}, {"m": "2015-01", "rev": 132211.54, "orders": 2098}, {"m": "2015-02", "rev": 129212.94, "orders": 2068}, {"m": "2015-03", "rev": 78951.07, "orders": 1254}], "channels": [{"label": "gsearch nonbrand \u00b7 desktop", "conv": 8.22, "rev": 956016.9, "rps": 4.9}, {"label": "Direct/organic \u00b7 desktop", "conv": 9.89, "rev": 310185.61, "rps": 6.01}, {"label": "bsearch nonbrand \u00b7 desktop", "conv": 7.56, "rev": 211434.4, "rps": 4.46}, {"label": "gsearch nonbrand \u00b7 mobile", "conv": 3.18, "rev": 168397.31, "rps": 1.92}, {"label": "gsearch brand \u00b7 desktop", "conv": 10.54, "rev": 126801.76, "rps": 6.36}, {"label": "Direct/organic \u00b7 mobile", "conv": 3.2, "rev": 61247.42, "rps": 1.93}, {"label": "bsearch brand \u00b7 desktop", "conv": 9.86, "rev": 41645.31, "rps": 6.06}, {"label": "gsearch brand \u00b7 mobile", "conv": 3.07, "rev": 24928.92, "rps": 1.86}, {"label": "socialbook desktop_targeted \u00b7 desktop", "conv": 5.15, "rev": 18516.1, "rps": 3.31}, {"label": "bsearch nonbrand \u00b7 mobile", "conv": 3.11, "rev": 14129.08, "rps": 1.88}, {"label": "socialbook pilot \u00b7 mobile", "conv": 0.83, "rev": 2585.47, "rps": 0.57}, {"label": "bsearch brand \u00b7 mobile", "conv": 2.29, "rev": 1463.71, "rps": 1.4}, {"label": "socialbook pilot \u00b7 desktop", "conv": 3.26, "rev": 1157.76, "rps": 2.22}], "products": [{"name": "Original Mr. Fuzzy", "rev": 1211057.74, "margin": 61.0, "refund": 5.11}, {"name": "Forever Love Bear", "rev": 347702.04, "margin": 62.5, "refund": 2.23}, {"name": "Birthday Sugar Panda", "rev": 229260.15, "margin": 68.5, "refund": 6.04}, {"name": "Hudson River Mini bear", "rev": 150489.82, "margin": 68.4, "refund": 1.28}]};
+const fmt = n => n.toLocaleString('en-US');
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+
+// Funnel
+const steps = [['Sessions',472871],['Saw /products',261231],['Saw Mr. Fuzzy',162525],['Saw /cart',94953],['Saw /shipping',64484],['Saw /billing',52058],['Ordered',32313]];
+document.getElementById('funnel').innerHTML = steps.map(([n,v],i)=>{
+  const pct = i===0 ? '100%' : (100*v/steps[i-1][1]).toFixed(1)+'% step';
+  return `<div class="bar-row"><div class="name">${n}</div><div class="bar-track"><div class="bar-fill" style="width:${100*v/steps[0][1]}%"></div></div><div class="val">${fmt(v)} · ${pct}</div></div>`;
+}).join('');
+
+// A/B
+document.getElementById('ab').innerHTML = [['/home',2.93,'#94a3b8'],['/lander-1',4.39,'#34d399']].map(([n,v,c])=>
+  `<div class="bar-row"><div class="name">${n}</div><div class="bar-track"><div class="bar-fill" style="width:${100*v/4.39}%;background:${c}"></div></div><div class="val">${v}% conv.</div></div>`).join('');
+
+// Trend (SVG line)
+(function(){
+  const m = D.monthly, W=520, H=180, P=28;
+  const max = Math.max(...m.map(d=>d.rev));
+  const x = i => P + i*(W-2*P)/(m.length-1), y = v => H-P-(v/max)*(H-2*P);
+  const pts = m.map((d,i)=>`${x(i)},${y(d.rev)}`).join(' ');
+  const ticks = [0, Math.floor(m.length/2), m.length-1].map(i=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m[i].m}</text>`).join('');
+  document.getElementById('trend').innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" width="100%"><polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${pts}"/>${ticks}<text x="${P}" y="14">peak ${money(max)}/mo</text></svg>`;
+})();
+
+// Tables
+document.querySelector('#channels tbody').innerHTML = D.channels.slice(0,10).map(c=>
+  `<tr><td>${c.label}</td><td>${c.conv.toFixed(2)}</td><td>${money(c.rev)}</td><td>$${c.rps.toFixed(2)}</td></tr>`).join('');
+document.querySelector('#products tbody').innerHTML = D.products.map(p=>
+  `<tr><td>${p.name}</td><td>${money(p.rev)}</td><td>${p.margin.toFixed(1)}</td><td>${p.refund.toFixed(2)}</td></tr>`).join('');
+</script>
+</body>
+</html>
