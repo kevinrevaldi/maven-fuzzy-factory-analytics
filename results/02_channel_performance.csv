@@ -1,0 +1,14 @@
+utm_source,utm_campaign,device_type,sessions,orders,conversion_pct,revenue_usd,gross_margin_usd,revenue_per_session
+gsearch,nonbrand,desktop,195155,16037,8.22,956016.9,599061.0,4.9
+NULL,NULL,desktop,51576,5102,9.89,310185.61,195015.5,6.01
+bsearch,nonbrand,desktop,47395,3584,7.56,211434.4,132479.0,4.46
+gsearch,nonbrand,mobile,87551,2785,3.18,168397.31,105596.5,1.92
+gsearch,brand,desktop,19922,2100,10.54,126801.76,79828.0,6.36
+NULL,NULL,mobile,31752,1016,3.2,61247.42,38429.0,1.93
+bsearch,brand,desktop,6867,677,9.86,41645.31,26184.5,6.06
+gsearch,brand,mobile,13407,411,3.07,24928.92,15673.0,1.86
+socialbook,desktop_targeted,desktop,5590,288,5.15,18516.1,11720.0,3.31
+bsearch,nonbrand,mobile,7514,234,3.11,14129.08,8857.0,1.88
+socialbook,pilot,mobile,4573,38,0.83,2585.47,1641.5,0.57
+bsearch,brand,mobile,1047,24,2.29,1463.71,913.5,1.4
+socialbook,pilot,desktop,522,17,3.26,1157.76,741.0,2.22
